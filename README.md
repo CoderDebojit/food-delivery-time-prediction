@@ -76,20 +76,20 @@ The dataset contains various delivery-related features useful for predictive ana
 ```bash
 food-delivery-time-prediction/
 │
-├── data/
-│   └── food_delivery.csv
-│
-├── notebooks/
-│   └── food_delivery_prediction.ipynb
-│
 ├── screenshots/
+│   ├── data-overview.png
+│   ├── eda-analysis.png
+│   ├── distance-analysis.png
+│   ├── model-evaluation.png
+│   ├── feature-importance.png
+│   └── live-inference.png
 │
+├── food-delivery-time-prediction.ipynb
 ├── requirements.txt
 ├── README.md
 ├── .gitignore
 └── LICENSE
 ```
-
 ---
 
 # 🔍 Exploratory Data Analysis (EDA)
@@ -142,25 +142,86 @@ R² Score: 0.82
 RMSE: 4.1
 ```
 
-> Update the above metrics with your actual project results.
+<!-- > Update the above metrics with your actual project results. -->
+
+---
+# 📸 Project Screenshots
+
+## 🧾 Dataset Overview & Missing Value Analysis
+
+The initial stage of the project includes dataset preview, data type inspection, and missing value analysis to understand the quality and structure of the dataset.
+
+![Dataset Overview](screenshots/data-overview.png)
 
 ---
 
-# 📸 Screenshots
+## 📊 Exploratory Data Analysis (EDA)
 
-## Correlation Heatmap
+Exploratory Data Analysis was performed to identify patterns and relationships between delivery-related features such as weather conditions, traffic density, and delivery time.
 
-```markdown
-![Heatmap](screenshots/heatmap.png)
-```
+### Key Insights:
+- Orders are distributed differently across weather conditions.
+- Traffic congestion significantly impacts delivery time.
+- High traffic and jam conditions lead to increased delivery duration.
 
-## Prediction Visualization
+![EDA Analysis](screenshots/eda-analysis.png)
 
-```markdown
-![Prediction](screenshots/prediction.png)
-```
+---
 
-> Add screenshots inside the `screenshots/` folder.
+## 📍 Distance vs Delivery Time Analysis
+
+Geographical distance between restaurant and delivery location was calculated using the Haversine Formula.
+
+The scatter plot below shows the relationship between travel distance and delivery time.
+
+### Observation:
+- Delivery time generally increases with distance.
+- Traffic and weather conditions also contribute significantly to delivery delays.
+
+![Distance Analysis](screenshots/distance-analysis.png)
+
+---
+
+## 🤖 Model Training & Evaluation
+
+Multiple regression models were trained and evaluated using unseen test data.
+
+### Models Used:
+- Random Forest Regressor
+- XGBoost Regressor
+
+### Evaluation Metrics:
+- R² Score
+- Mean Absolute Error (MAE)
+- Root Mean Squared Error (RMSE)
+
+### Best Performance:
+- XGBoost achieved the highest R² score with lower prediction error.
+
+![Model Evaluation](screenshots/model-evaluation.png)
+
+---
+
+## 📈 Feature Importance Analysis
+
+Feature importance analysis was performed to identify the most influential factors affecting food delivery time prediction.
+
+### Key Insight:
+- Weather conditions emerged as one of the top driving factors for ETA prediction.
+
+![Feature Importance](screenshots/feature-importance.png)
+
+---
+
+## 🍔 Live Inference & Prediction Results
+
+The trained XGBoost model was tested on random unseen delivery samples to simulate real-world predictions.
+
+### Prediction Summary:
+- Average prediction error remained close to only a few minutes.
+- Model demonstrated strong generalization capability on unseen data.
+
+![Live Inference](screenshots/live-inference.png)
 
 ---
 
